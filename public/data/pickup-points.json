@@ -1,0 +1,104 @@
+{
+  "source": "Самостоятельная выборка из официальных карточек каталога СДЭК.",
+  "verifiedAt": "2026-11-27",
+  "demo": false,
+  "verificationNote": "Проверка выполнена по доступным веб-копиям официальных страниц; это не онлайн-статус СДЭК.",
+  "points": [
+    {
+      "code": "CHBK1",
+      "city": "Чебоксары",
+      "address": "ул. Юрия Гагарина, 27",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk1/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    },
+    {
+      "code": "CHBK2",
+      "city": "Чебоксары",
+      "address": "ул. Водопроводная, 22",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk2/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    },
+    {
+      "code": "CHBK6",
+      "city": "Чебоксары",
+      "address": "пр-т 9-й Пятилетки, 3",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk6/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    },
+    {
+      "code": "CHBK7",
+      "city": "Чебоксары",
+      "address": "ул. Гражданская, 95",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk7/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    },
+    {
+      "code": "CHBK10",
+      "city": "Чебоксары",
+      "address": "ул. Ленинского Комсомола, 23 кор. 3",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk10/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    },
+    {
+      "code": "CHBK16",
+      "city": "Чебоксары",
+      "address": "ул. Мичмана Павлова, 76",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk16/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    },
+    {
+      "code": "MSK147",
+      "city": "Москва",
+      "address": "ул. 1-я Владимирская, 26к2",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/msk147/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    },
+    {
+      "code": "MSK134",
+      "city": "Москва",
+      "address": "пр-т Вернадского, 105к2",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/msk134/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    },
+    {
+      "code": "MSK2717",
+      "city": "Москва",
+      "address": "пр. Невельского, 6, корп.3",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/msk2717/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    },
+    {
+      "code": "MSK2632",
+      "city": "Москва",
+      "address": "б-р Академика Ландау, 1",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/msk2632/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    },
+    {
+      "code": "MSK2589",
+      "city": "Москва",
+      "address": "ул. Генерала Глаголева, 22, корп. 1",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/msk2589/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    },
+    {
+      "code": "MSK138",
+      "city": "Москва",
+      "address": "ш. Коровинское, 22",
+      "available": true,
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/msk138/",
+      "availabilityNote": "В доступной карточке официального каталога есть возможность доставки в пункт."
+    }
+  ]
+}
