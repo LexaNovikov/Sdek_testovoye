@@ -66,6 +66,8 @@ describe('Загрузка и валидация', () => {
     { ...fixture, verifiedAt: '2026-02-30' },
     { ...fixture, demo: false },
     { ...fixture, verificationNote: 42 },
+    { ...fixture, points: [{ ...fixture.points[0], countryCode: 42 }] },
+    { ...fixture, points: [{ ...fixture.points[0], countryCode: 'RUS' }] },
   ])('отклоняет повреждённый реестр', (value) => {
     expect(() => parseRegistry(value)).toThrow();
   });
@@ -74,4 +76,12 @@ describe('Загрузка и валидация', () => {
       '2026-11-27',
     );
   });
+});
+
+it('сохраняет код страны и принимает старые записи без него', () => {
+  expect(registry.points[0].countryCode).toBe('RU');
+  const { countryCode, ...legacyPoint } = fixture.points[0];
+  expect(countryCode).toBe('RU');
+  const legacy = parseRegistry({ ...fixture, points: [legacyPoint] });
+  expect(legacy.points[0].countryCode).toBeUndefined();
 });

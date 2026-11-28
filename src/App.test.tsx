@@ -48,7 +48,8 @@ it('сбрасывает неподтверждённый выбор при вы
   const user = userEvent.setup();
   render(<App source={source} />);
   await user.click(await screen.findByRole('radio', { name: /DEMO-MSK-01/ }));
-  await user.click(screen.getByRole('button', { name: 'Санкт-Петербург' }));
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Страна' }), 'RU');
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Город' }), 'Санкт-Петербург');
   expect(screen.getByRole('button', { name: 'Подтвердить выбор' })).toBeDisabled();
   expect(screen.getAllByRole('radio')).toHaveLength(5);
 });
@@ -306,4 +307,96 @@ it('демонстрационный режим не меняет сохранё
   await user.click(screen.getByRole('button', { name: 'Выбрать другой пункт' }));
   expect(localStorage.getItem(demoConfirmedCodeKey)).toBeNull();
   expect(localStorage.getItem(confirmedCodeKey)).toBe('CHBK1');
+});
+
+it('показывает большой список порциями и ищет по всему реестру', async () => {
+  const user = userEvent.setup();
+  const largeRegistry = {
+    ...registry,
+    points: Array.from({ length: 45 }, (_, index) => ({
+      ...registry.points[0],
+      code: `BULK-${String(index + 1).padStart(2, '0')}`,
+      city: `Город ${index + 1}`,
+    })),
+  };
+  render(<App source={{ load: async () => largeRegistry }} />);
+  expect(await screen.findAllByRole('radio')).toHaveLength(20);
+  await user.click(screen.getByRole('button', { name: /Показать ещё/ }));
+  expect(screen.getAllByRole('radio')).toHaveLength(40);
+  await user.click(screen.getByRole('button', { name: /Показать ещё/ }));
+  expect(screen.getAllByRole('radio')).toHaveLength(45);
+  expect(screen.queryByRole('button', { name: /Показать ещё/ })).not.toBeInTheDocument();
+  await user.type(screen.getByRole('searchbox'), 'BULK-45');
+  expect(screen.getAllByRole('radio')).toHaveLength(1);
+  await user.clear(screen.getByRole('searchbox'));
+  expect(screen.getAllByRole('radio')).toHaveLength(20);
+});
+
+it('фильтрует города по стране, сочетает фильтры с поиском и сбрасывает их', async () => {
+  const user = userEvent.setup();
+  const international = parseRegistry({
+    ...fixture,
+    points: [
+      {
+        code: 'RU-1',
+        countryCode: 'RU',
+        city: 'Общий город',
+        address: 'Первая улица',
+        available: true,
+      },
+      {
+        code: 'RU-2',
+        countryCode: 'RU',
+        city: 'Другой город',
+        address: 'Вторая улица',
+        available: true,
+      },
+      {
+        code: 'BY-1',
+        countryCode: 'BY',
+        city: 'Общий город',
+        address: 'Первая улица',
+        available: true,
+      },
+      { code: 'BY-2', countryCode: 'BY', city: 'Минск', address: 'Первая улица', available: false },
+    ],
+  });
+  render(<App source={{ load: async () => international }} />);
+  await screen.findAllByRole('radio');
+  const country = screen.getByRole('combobox', { name: 'Страна' });
+  const city = screen.getByRole('combobox', { name: 'Город' });
+  expect(city).toBeDisabled();
+  await user.selectOptions(country, 'RU');
+  expect(screen.queryByRole('option', { name: 'Минск' })).not.toBeInTheDocument();
+  await user.selectOptions(city, 'Общий город');
+  expect(screen.getAllByRole('radio')).toHaveLength(1);
+  await user.click(screen.getByRole('radio', { name: /RU-1/ }));
+  await user.selectOptions(country, 'BY');
+  expect(city).toHaveValue('');
+  expect(screen.getByRole('button', { name: 'Подтвердить выбор' })).toBeDisabled();
+  expect(screen.getAllByRole('radio')).toHaveLength(1);
+  expect(screen.getByRole('radio', { name: /BY-1/ })).toBeInTheDocument();
+  await user.type(screen.getByRole('searchbox'), 'RU-1');
+  expect(screen.getByText('Пункты выдачи не найдены')).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'Сбросить' }));
+  expect(country).toHaveValue('');
+  expect(city).toBeDisabled();
+  expect(screen.getByRole('searchbox')).toHaveValue('');
+  expect(screen.getAllByRole('radio')).toHaveLength(3);
+});
+
+it('блокирует фильтры, пока реестр не загружен', async () => {
+  render(
+    <App
+      source={{
+        load: async () => {
+          throw new Error('offline');
+        },
+      }}
+    />,
+  );
+  expect(screen.getByRole('combobox', { name: 'Страна' })).toBeDisabled();
+  expect(screen.getByRole('combobox', { name: 'Город' })).toBeDisabled();
+  await screen.findByRole('button', { name: 'Повторить загрузку' });
+  expect(screen.getByRole('combobox', { name: 'Страна' })).toBeDisabled();
 });

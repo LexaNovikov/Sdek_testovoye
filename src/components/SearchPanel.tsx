@@ -2,12 +2,17 @@ import type { PickupPoint } from '../data/registry';
 import type { RegistryLoadState } from '../hooks/usePickupSelection';
 import AnimatedSearchInput from './AnimatedSearchInput';
 import PickupPointList from './PickupPointList';
+import LocationFilters, { type LocationFiltersProps } from './LocationFilters';
 
 interface Props {
   load: RegistryLoadState;
   query: string;
-  cities: string[];
+  location: Omit<LocationFiltersProps, 'disabled'>;
+  hasFilters: boolean;
+  onReset: () => void;
   points: PickupPoint[];
+  totalCount: number;
+  canShowMore: boolean;
   selectedCode: string | null;
   isMobile: boolean;
   validationError: string;
@@ -16,13 +21,18 @@ interface Props {
   onSelect: (code: string) => void;
   onConfirm: () => void;
   onCancel: () => void;
+  onShowMore: () => void;
 }
 
 export default function SearchPanel({
   load,
   query,
-  cities,
+  location,
+  hasFilters,
+  onReset,
   points,
+  totalCount,
+  canShowMore,
   selectedCode,
   isMobile,
   validationError,
@@ -31,12 +41,14 @@ export default function SearchPanel({
   onSelect,
   onConfirm,
   onCancel,
+  onShowMore,
 }: Props) {
   return (
     <section className="search-panel" aria-labelledby="search-heading">
       <div className="section-top">
         <h2 id="search-heading">Город, адрес или код пункта</h2>
       </div>
+      <LocationFilters {...location} disabled={load.status !== 'ready'} />
       <div className="search-field">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="10.5" cy="10.5" r="6.5" />
@@ -49,25 +61,13 @@ export default function SearchPanel({
         />
       </div>
 
-      {load.status === 'ready' && (
-        <div className="quick-cities" aria-label="Быстрый выбор города">
-          {cities.map((city) => (
-            <button
-              type="button"
-              key={city}
-              className={query === city ? 'city active' : 'city'}
-              onClick={() => onQueryChange(city)}
-            >
-              {city}
-            </button>
-          ))}
-          {query && (
-            <button className="reset" type="button" onClick={() => onQueryChange('')}>
-              Сбросить
-            </button>
-          )}
-        </div>
-      )}
+      <div className="filter-actions">
+        {hasFilters && (
+          <button className="reset" type="button" onClick={onReset}>
+            Сбросить
+          </button>
+        )}
+      </div>
 
       <div className="results" aria-busy={load.status === 'loading'}>
         {load.status === 'loading' && (
@@ -91,7 +91,7 @@ export default function SearchPanel({
           <>
             <div className="results-heading" role="status">
               <span>Доступные пункты</span>
-              <span>{points.length}</span>
+              <span>{totalCount}</span>
             </div>
             {isMobile && validationError && (
               <p role="alert" className="validation-error">
@@ -113,6 +113,11 @@ export default function SearchPanel({
                 onConfirm={onConfirm}
                 onCancel={onCancel}
               />
+            )}
+            {canShowMore && (
+              <button type="button" className="show-more" onClick={onShowMore}>
+                Показать ещё · {points.length} из {totalCount}
+              </button>
             )}
           </>
         )}

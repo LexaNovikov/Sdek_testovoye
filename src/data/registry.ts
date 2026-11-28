@@ -3,6 +3,7 @@ export interface PickupPoint {
   city: string;
   address: string;
   available: boolean;
+  countryCode?: string;
 }
 
 export interface Registry {
@@ -34,7 +35,9 @@ function parsePickupPoint(value: unknown): PickupPoint {
     !isNonEmptyString(value.code) ||
     !isNonEmptyString(value.city) ||
     !isNonEmptyString(value.address) ||
-    typeof value.available !== 'boolean'
+    typeof value.available !== 'boolean' ||
+    (value.countryCode !== undefined &&
+      (typeof value.countryCode !== 'string' || !/^[A-Z]{2}$/.test(value.countryCode)))
   ) {
     throw new Error('Неверный формат пункта выдачи');
   }
@@ -44,6 +47,7 @@ function parsePickupPoint(value: unknown): PickupPoint {
     city: value.city.trim(),
     address: value.address.trim(),
     available: value.available,
+    ...(value.countryCode !== undefined ? { countryCode: value.countryCode as string } : {}),
   };
 }
 

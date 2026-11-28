@@ -7,73 +7,85 @@
       "code": "DEMO-CHBK-01",
       "city": "Чебоксары",
       "address": "ул. Учебная, д. 5",
-      "available": true
+      "available": true,
+      "countryCode": "RU"
     },
     {
       "code": "DEMO-CHBK-02",
       "city": "Чебоксары",
       "address": "Примерный проспект, д. 16",
-      "available": true
+      "available": true,
+      "countryCode": "RU"
     },
     {
       "code": "DEMO-CHBK-03",
       "city": "Чебоксары",
       "address": "Тестовый переулок, д. 8",
-      "available": true
+      "available": true,
+      "countryCode": "RU"
     },
     {
       "code": "DEMO-CHBK-04",
       "city": "Чебоксары",
       "address": "ул. Демонстрационная, д. 21",
-      "available": true
+      "available": true,
+      "countryCode": "RU"
     },
     {
       "code": "DEMO-CHBK-05",
       "city": "Чебоксары",
       "address": "ул. Макетная, д. 10",
-      "available": true
+      "available": true,
+      "countryCode": "RU"
     },
     {
       "code": "DEMO-CHBK-06",
       "city": "Чебоксары",
       "address": "ул. Учебная, д. 100",
-      "available": false
+      "available": false,
+      "countryCode": "RU"
     },
     {
       "code": "DEMO-MSK-01",
       "city": "Москва",
       "address": "ул. Учебная, д. 1",
-      "available": true
+      "available": true,
+      "countryCode": "RU"
     },
     {
       "code": "DEMO-MSK-02",
       "city": "Москва",
       "address": "ул. Примерная, д. 12",
-      "available": true
+      "available": true,
+      "countryCode": "RU"
     },
     {
       "code": "DEMO-MSK-03",
       "city": "Москва",
       "address": "Тестовый проспект, д. 7",
-      "available": true
+      "available": true,
+      "countryCode": "RU"
     },
     {
       "code": "DEMO-MSK-04",
       "city": "Москва",
       "address": "Демонстрационный переулок, д. 3",
-      "available": true
+      "available": true,
+      "countryCode": "RU"
     },
     {
       "code": "DEMO-MSK-05",
       "city": "Москва",
       "address": "ул. Макетная, д. 24",
-      "available": true
+      "available": true,
+      "countryCode": "RU"
     },
     {
       "code": "DEMO-MSK-06",
       "city": "Москва",
       "address": "ул. Учебная, д. 99",
-      "available": false
+      "available": false,
+      "countryCode": "RU"
     }
   ],
   "verificationNote": "Доступность в этом наборе задана для демонстрации, а не отражает работу реальных офисов."

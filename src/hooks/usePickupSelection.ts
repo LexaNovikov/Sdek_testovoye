@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { getCountries, getCountryCode } from '../data/locations';
 import {
   confirmPoint,
   searchPoints,
@@ -16,14 +17,19 @@ import {
 export type RegistryLoadState =
   { status: 'loading' } | { status: 'error' } | { status: 'ready'; registry: Registry };
 
+const pageSize = 20;
+
 export function usePickupSelection(source: RegistrySource, storageKey = confirmedCodeKey) {
   const [load, setLoad] = useState<RegistryLoadState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState('');
+  const [countryCode, setCountryCode] = useState('');
+  const [city, setCity] = useState('');
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
   const [confirmedPoint, setConfirmedPoint] = useState<PickupPoint | null>(null);
   const [validationError, setValidationError] = useState('');
   const [storageWarning, setStorageWarning] = useState('');
+  const [visibleCount, setVisibleCount] = useState(pageSize);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -31,10 +37,13 @@ export function usePickupSelection(source: RegistrySource, storageKey = confirme
 
     async function loadRegistry() {
       setLoad({ status: 'loading' });
+      setCountryCode('');
+      setCity('');
       setSelectedCode(null);
       setConfirmedPoint(null);
       setValidationError('');
       setStorageWarning('');
+      setVisibleCount(pageSize);
 
       try {
         const registry = await source.load(controller.signal);
@@ -57,10 +66,53 @@ export function usePickupSelection(source: RegistrySource, storageKey = confirme
     };
   }, [source, attempt, storageKey]);
 
-  const points = load.status === 'ready' ? searchPoints(load.registry, query) : [];
-  const selectedPoint = points.find((point) => point.code === selectedCode);
-  const cities =
-    load.status === 'ready' ? [...new Set(load.registry.points.map((point) => point.city))] : [];
+  const registry = load.status === 'ready' ? load.registry : null;
+  const matchingPoints = useMemo(
+    () =>
+      registry
+        ? searchPoints(registry, query).filter(
+            (point) =>
+              (!countryCode || getCountryCode(point) === countryCode) &&
+              (!city || point.city === city),
+          )
+        : [],
+    [registry, query, countryCode, city],
+  );
+  const points = matchingPoints.slice(0, visibleCount);
+  const selectedPoint = matchingPoints.find((point) => point.code === selectedCode);
+  const countries = useMemo(() => getCountries(registry?.points ?? []), [registry]);
+  const cities = useMemo(
+    () =>
+      countryCode && registry
+        ? [
+            ...new Set(
+              registry.points
+                .filter((point) => getCountryCode(point) === countryCode)
+                .map((point) => point.city),
+            ),
+          ].sort((a, b) => a.localeCompare(b, 'ru'))
+        : [],
+    [registry, countryCode],
+  );
+
+  function changeCountry(value: string) {
+    setCountryCode(value);
+    setCity('');
+    setVisibleCount(pageSize);
+    cancelSelection();
+  }
+
+  function changeCity(value: string) {
+    setCity(value);
+    setVisibleCount(pageSize);
+    cancelSelection();
+  }
+
+  function resetFilters() {
+    setCountryCode('');
+    setCity('');
+    changeQuery('');
+  }
 
   function cancelSelection() {
     setSelectedCode(null);
@@ -70,6 +122,7 @@ export function usePickupSelection(source: RegistrySource, storageKey = confirme
 
   function changeQuery(value: string) {
     setQuery(value);
+    setVisibleCount(pageSize);
     cancelSelection();
   }
 
@@ -102,15 +155,28 @@ export function usePickupSelection(source: RegistrySource, storageKey = confirme
   function chooseAnotherPoint() {
     clearConfirmedCode(storageKey);
     cancelSelection();
-    setQuery('');
+    resetFilters();
     setStorageWarning('');
+    setVisibleCount(pageSize);
   }
 
   return {
     load,
     query,
-    cities,
+    locationFilters: {
+      countries,
+      cities,
+      countryCode,
+      city,
+      onCountryChange: changeCountry,
+      onCityChange: changeCity,
+    },
+    hasFilters: Boolean(query || countryCode || city),
+    resetFilters,
     points,
+    totalCount: matchingPoints.length,
+    canShowMore: visibleCount < matchingPoints.length,
+    showMore: () => setVisibleCount((count) => count + pageSize),
     selectedCode,
     selectedPoint,
     confirmedPoint,

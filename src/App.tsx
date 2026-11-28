@@ -70,8 +70,13 @@ export default function App({ source = jsonRegistrySource, storageKey }: Props) 
             <SearchPanel
               load={selection.load}
               query={selection.query}
-              cities={selection.cities}
+              location={selection.locationFilters}
+              hasFilters={selection.hasFilters}
+              onReset={selection.resetFilters}
               points={selection.points}
+              totalCount={selection.totalCount}
+              canShowMore={selection.canShowMore}
+              onShowMore={selection.showMore}
               selectedCode={selection.selectedCode}
               isMobile={isMobile}
               validationError={selection.validationError}

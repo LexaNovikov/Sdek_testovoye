@@ -30,13 +30,15 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
 button,
 a,
-input {
+input,
+select {
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -54,7 +56,8 @@ a {
 
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
@@ -290,28 +293,59 @@ h2 {
   }
 }
 
-.quick-cities {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-  margin: 13px 0 25px;
+.location-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
-.city {
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 13px;
-  background: var(--panel);
+.location-filters label {
+  min-width: 0;
   color: var(--muted);
-  padding: 6px 10px;
+  font-size: 13px;
 }
 
-.city:hover,
-.city.active {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: var(--accent);
+.select-field {
+  position: relative;
+  margin-top: 7px;
+}
+
+.select-field select {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 40px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 16px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.select-field select:disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: 0.6;
+}
+
+.select-field svg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  right: 14px;
+  top: 15px;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+
+.filter-actions {
+  display: flex;
+  min-height: 39px;
 }
 
 .reset {
@@ -346,6 +380,20 @@ h2 {
   padding: 8px 12px 10px 8px;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
+}
+
+.show-more {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.show-more:hover {
+  background: var(--hover);
 }
 
 .point-list {
@@ -593,6 +641,17 @@ button:not(:disabled):active {
   padding: 18px;
 }
 
+.confirmed:focus {
+  outline: none;
+}
+
+.point-country {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .selected-details strong,
 .confirmed strong {
   display: block;
@@ -748,6 +807,10 @@ button:not(:disabled):active {
 }
 
 @media (max-width: 480px) {
+  .location-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
   .page {
     padding: 0 16px;
   }

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import type { PickupPoint } from '../data/registry';
+import { getCountryCode, getCountryName } from '../data/locations';
 
 interface Props {
   point?: PickupPoint;
@@ -36,6 +37,7 @@ function ParcelIcon() {
 function PointAddress({ point }: { point: PickupPoint }) {
   return (
     <>
+      <span className="point-country">{getCountryName(getCountryCode(point))}</span>
       <strong>{point.city}</strong>
       <p>{point.address}</p>
       <span className="code">{point.code}</span>
