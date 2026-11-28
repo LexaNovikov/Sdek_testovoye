@@ -116,7 +116,7 @@ export default function SearchPanel({
             )}
             {canShowMore && (
               <button type="button" className="show-more" onClick={onShowMore}>
-                Показать ещё · {points.length} из {totalCount}
+                Показать ещё
               </button>
             )}
           </>
